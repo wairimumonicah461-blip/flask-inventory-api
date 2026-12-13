@@ -2,6 +2,30 @@
 
 A Python REST API and command-line inventory management application built with Flask for the Moringa summative lab. Staff can add, view, edit and delete inventory items, and pull real product details from the [OpenFoodFacts API](https://world.openfoodfacts.org/) by barcode or name.
 
+## Quick start
+
+The CLI needs the `requests` package, so install the dependencies in a virtual environment first. Running `python3 cli.py` without this step fails with `ModuleNotFoundError: No module named 'requests'`.
+
+Terminal 1, start the API:
+
+```bash
+git clone https://github.com/wairimumonicah461-blip/flask-inventory-api.git
+cd flask-inventory-api
+python3 -m venv venv
+source venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 app.py
+```
+
+Terminal 2, start the CLI (from the same folder):
+
+```bash
+source venv/bin/activate
+python3 cli.py
+```
+
+On Windows, use `python` instead of `python3` and `venv\Scripts\activate` instead of `source venv/bin/activate`.
+
 ## Features
 
 - Retrieve all inventory items and individual items.
@@ -49,24 +73,28 @@ On Windows, activate it with `venv\Scripts\activate` instead.
 Install the dependencies:
 
 ```bash
-pip install -r requirements.txt
+python3 -m pip install -r requirements.txt
 ```
+
+This installs Flask and Requests. You need Python 3.9 or newer (check with `python3 --version`). On Windows, use `python` instead of `python3`.
 
 ## Run the API
 
 ```bash
-python app.py
+python3 app.py
 ```
 
 The API runs at `http://127.0.0.1:5000`. Leave this terminal open.
 
 ## Run the CLI
 
-Open a second terminal, activate the virtual environment again, and run:
+Open a second terminal, go to the project folder, activate the virtual environment again (`source venv/bin/activate`), and run:
 
 ```bash
-python cli.py
+python3 cli.py
 ```
+
+If the CLI fails with `ModuleNotFoundError: No module named 'requests'`, the virtual environment is not active in that terminal or the dependencies were not installed. Activate it and run `python3 -m pip install -r requirements.txt` again.
 
 The API must be running first, otherwise the CLI shows "Could not connect to the API".
 
