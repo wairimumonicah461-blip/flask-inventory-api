@@ -2,6 +2,30 @@
 
 A Python REST API and command-line inventory management application built with Flask for the Moringa summative lab. Staff can add, view, edit and delete inventory items, and pull real product details from the [OpenFoodFacts API](https://world.openfoodfacts.org/) by barcode or name.
 
+## Quick start
+
+The CLI needs the `requests` package, so install the dependencies in a virtual environment first. Running `python3 cli.py` without this step fails with `ModuleNotFoundError: No module named 'requests'`.
+
+Terminal 1, start the API:
+
+```bash
+git clone https://github.com/wairimumonicah461-blip/flask-inventory-api.git
+cd flask-inventory-api
+python3 -m venv venv
+source venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 app.py
+```
+
+Terminal 2, start the CLI (from the same folder):
+
+```bash
+source venv/bin/activate
+python3 cli.py
+```
+
+On Windows, use `python` instead of `python3` and `venv\Scripts\activate` instead of `source venv/bin/activate`.
+
 ## Features
 
 - Retrieve all inventory items and individual items.
