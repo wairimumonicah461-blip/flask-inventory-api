@@ -49,24 +49,28 @@ On Windows, activate it with `venv\Scripts\activate` instead.
 Install the dependencies:
 
 ```bash
-pip install -r requirements.txt
+python3 -m pip install -r requirements.txt
 ```
+
+This installs Flask and Requests. You need Python 3.9 or newer (check with `python3 --version`). On Windows, use `python` instead of `python3`.
 
 ## Run the API
 
 ```bash
-python app.py
+python3 app.py
 ```
 
 The API runs at `http://127.0.0.1:5000`. Leave this terminal open.
 
 ## Run the CLI
 
-Open a second terminal, activate the virtual environment again, and run:
+Open a second terminal, go to the project folder, activate the virtual environment again (`source venv/bin/activate`), and run:
 
 ```bash
-python cli.py
+python3 cli.py
 ```
+
+If the CLI fails with `ModuleNotFoundError: No module named 'requests'`, the virtual environment is not active in that terminal or the dependencies were not installed. Activate it and run `python3 -m pip install -r requirements.txt` again.
 
 The API must be running first, otherwise the CLI shows "Could not connect to the API".
 
